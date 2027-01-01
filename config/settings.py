@@ -27,9 +27,11 @@ SECRET_KEY = "django-insecure-pau#zkd(%86ak9d*rn2$ioxum1=zcx5ka=k=6lcii^2*821r_)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
-
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = ["10.123.86.248", "127.0.0.1", "localhost", "*"]
+CSRF_TRUSTED_ORIGINS = [
+    "http://10.123.86.248:7000",
+    "http://10.123.86.248:8000",
+]
 
 # Application definition
 
