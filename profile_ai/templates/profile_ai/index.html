@@ -1,0 +1,291 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farseen Chuhe — AI Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #cfe3ea;
+      --bg-mid: #e6eff2;
+      --bg-bot: #f7f9fa;
+      --ink: #14181c;
+      --muted: #4b5563;
+      --pill: rgba(255, 255, 255, 0.78);
+      --pill-border: rgba(20, 24, 28, 0.08);
+      --card: rgba(255, 255, 255, 0.86);
+      --line: rgba(20, 24, 28, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(360px 360px at 22% 33%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.08) 62%, transparent 72%),
+        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      right: -120px;
+      bottom: -140px;
+      width: 125vw;
+      height: 44vh;
+      background: rgba(255, 255, 255, 0.78);
+      transform: rotate(-14deg);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      right: 6%;
+      bottom: -90px;
+      width: 340px;
+      height: 340px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.92), rgba(198, 213, 224, 0.55));
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 28px 36px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 18px 8px 10px;
+      border-radius: 999px;
+      background: var(--pill);
+      border: 1px solid var(--pill-border);
+      backdrop-filter: blur(12px);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(20, 24, 28, 0.14);
+      background: radial-gradient(circle at 30% 30%, #ffffff, #b7ced8);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: var(--pill);
+      border: 1px solid var(--pill-border);
+      backdrop-filter: blur(12px);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .cta-pill:hover { background: #ffffff; }
+
+    .hero { max-width: 820px; margin-bottom: 44px; }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .console-card {
+      margin-top: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 20px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 60px rgba(20, 24, 28, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 46vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .io-pair {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.74);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .io-row { padding: 16px 20px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+    .io-row.in {
+      font-weight: 600;
+      border-bottom: 1px dashed var(--line);
+      background: rgba(207, 227, 234, 0.25);
+      padding-bottom: 16px;
+    }
+
+    .composer {
+      display: flex;
+      gap: 10px;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+    .composer input {
+      flex: 1;
+      background: transparent;
+      color: var(--ink);
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 0.96rem;
+      outline: none;
+    }
+    .composer button {
+      background: #14181c;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 0 26px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .composer button:disabled { opacity: 0.5; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand-pill">
+        <div class="avatar-circle">
+          <img src="{% static 'profile_ai/photo.jpg' %}" alt="Farseen Chuhe" />
+        </div>
+        <span>Farseen Chuhe</span>
+      </div>
+      <a class="cta-pill" href="#console">Ask AI</a>
+    </nav>
+
+    <section class="hero">
+      <h1>Farseen Chuhe — Interactive AI Profile</h1>
+      <p>Ask a question about Farseen</p>
+    </section>
+
+    <section class="console-card" id="console">
+      <div class="feed" id="feed">
+        <div class="io-pair">
+          <div class="io-row in">Who is Farseen?</div>
+          <div class="io-row">4th-semester BCA student at KLE's P.C. Jabin Science College, Hubballi. Building Django apps, AWS/Grafana SIEM pipelines, AI agent prototypes, and targeting private-sector banking roles.</div>
+        </div>
+      </div>
+
+      <form class="composer" id="askForm">
+        {% csrf_token %}
+        <input id="promptInput" type="text" placeholder="Type a question about Farseen..." required />
+        <button id="sendBtn" type="submit">Enter</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const feed = document.getElementById("feed");
+    const form = document.getElementById("askForm");
+    const inputEl = document.getElementById("promptInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const csrfToken = document.querySelector("[name=csrfmiddlewaretoken]").value;
+
+    function esc(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function scrollFeedBottom() {
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function addPair(inputText) {
+      const el = document.createElement("div");
+      el.className = "io-pair";
+      el.innerHTML = `
+        <div class="io-row in">${esc(inputText)}</div>
+        <div class="io-row">Thinking...</div>
+      `;
+      feed.appendChild(el);
+      scrollFeedBottom();
+      return el.querySelectorAll(".io-row")[1];
+    }
+
+    async function ask(text) {
+      const q = text.trim();
+      if (!q) return;
+      inputEl.value = "";
+      sendBtn.disabled = true;
+      const out = addPair(q);
+      try {
+        const res = await fetch("/api/ask/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken },
+          body: JSON.stringify({ input: q }),
+        });
+        const data = await res.json();
+        out.textContent = res.ok ? data.output : "Error: " + (data.error || "Failed");
+      } catch {
+        out.textContent = "Network error. Is Django running?";
+      } finally {
+        sendBtn.disabled = false;
+        scrollFeedBottom();
+        inputEl.focus();
+      }
+    }
+
+    form.addEventListener("submit", (e) => { e.preventDefault(); ask(inputEl.value); });
+  </script>
+</body>
+</html>
+
+
